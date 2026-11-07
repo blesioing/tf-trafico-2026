@@ -3,7 +3,8 @@ services:
     image: tf-net
     container_name: cli
     cap_add: [NET_ADMIN]
-    command: sh -c "ip route del default; ip route add 198.18.0.0/15 via 198.18.1.2; exec sleep infinity"
+    volumes: [./config:/config:ro]
+    command: ["/config/init.sh", "198.18.0.0/15 via 198.18.1.2"]
     networks:
       net_acc: { ipv4_address: 198.18.1.10 }
 
@@ -13,7 +14,8 @@ services:
     cap_add: [NET_ADMIN]
     sysctls:
       net.ipv4.ip_forward: 1
-    command: sh -c "ip route del default; ip route add 198.18.3.0/24 via 198.18.2.3; exec sleep infinity"
+    volumes: [./config:/config:ro]
+    command: ["/config/init.sh", "198.18.3.0/24 via 198.18.2.3"]
     networks:
       net_acc:  { ipv4_address: 198.18.1.2 }
       net_core: { ipv4_address: 198.18.2.2 }
@@ -24,7 +26,8 @@ services:
     cap_add: [NET_ADMIN]
     sysctls:
       net.ipv4.ip_forward: 1
-    command: sh -c "ip route del default; ip route add 198.18.1.0/24 via 198.18.2.2; exec sleep infinity"
+    volumes: [./config:/config:ro]
+    command: ["/config/init.sh", "198.18.1.0/24 via 198.18.2.2"]
     networks:
       net_core: { ipv4_address: 198.18.2.3 }
       net_srv:  { ipv4_address: 198.18.3.2 }
@@ -33,7 +36,8 @@ services:
     image: tf-net
     container_name: srv
     cap_add: [NET_ADMIN]
-    command: sh -c "ip route del default; ip route add 198.18.0.0/15 via 198.18.3.2; exec sleep infinity"
+    volumes: [./config:/config:ro]
+    command: ["/config/init.sh", "198.18.0.0/15 via 198.18.3.2"]
     networks:
       net_srv: { ipv4_address: 198.18.3.10 }
 
