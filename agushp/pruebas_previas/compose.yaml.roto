@@ -1,0 +1,65 @@
+services:
+  cli:
+    image: tf-net
+    container_name: cli
+    cap_add: [NET_ADMIN]
+    sysctls:
+      net.ipv4.tcp_rmem: "4096 131072 16777216"
+      net.ipv4.tcp_wmem: "4096 16384 16777216"
+    volumes: [./config:/config:ro]
+
+r_wan:
+    image: tf-net
+    container_name: r_wan
+    cap_add: [NET_ADMIN]
+    sysctls:
+      net.ipv4.ip_forward: 1
+    volumes: [./config:/config:ro]
+    command: ["/config/init.sh", "198.18.3.0/24 via 198.18.2.3"]
+    networks:
+      net_acc:  { ipv4_address: 198.18.1.2 }
+      net_core: { ipv4_address: 198.18.2.2 }
+
+  r_bn:
+    image: tf-net
+    container_name: r_bn
+    cap_add: [NET_ADMIN]
+    sysctls:
+      net.ipv4.ip_forward: 1
+    volumes: [./config:/config:ro]
+    command: ["/config/init.sh", "198.18.1.0/24 via 198.18.2.2"]
+    networks:
+      net_core: { ipv4_address: 198.18.2.3 }
+      net_srv:  { ipv4_address: 198.18.3.2 }
+
+  srv:
+    image: tf-net
+    container_name: srv
+    cap_add: [NET_ADMIN]
+    volumes: [./config:/config:ro]
+    command: ["/config/init.sh", "198.18.0.0/15 via 198.18.3.2"]
+    networks:
+      net_srv: { ipv4_address: 198.18.3.10 }
+
+networks:
+  net_acc:
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected
+    ipam:
+      config:
+        - subnet: 198.18.1.0/24
+          gateway: 198.18.1.1
+  net_core:
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected
+    ipam:
+      config:
+        - subnet: 198.18.2.0/24
+          gateway: 198.18.2.1
+  net_srv:
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected
+    ipam:
+      config:
+        - subnet: 198.18.3.0/24
+          gateway: 198.18.3.1

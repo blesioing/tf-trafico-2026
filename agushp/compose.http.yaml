@@ -1,0 +1,84 @@
+# Parte 2 (colas HTTP). Misma red que la Parte 1; srv lo reemplaza api1 en la misma IP.
+# Antes: `docker compose -f compose.yaml down` (las subredes y los nombres chocan).
+# docker compose --env-file agushp.env -f compose.http.yaml up -d
+name: tf-http
+
+services:
+  cli:
+    image: tf-http
+    container_name: cli
+    cap_add: [NET_ADMIN]
+    cpuset: "${CPUSET_GEN}"
+    volumes: [./config:/config:ro, ./app:/app:ro, ./results:/results]
+    command: ["/config/init.sh", "198.18.0.0/15 via 198.18.1.2"]
+    ulimits: { nofile: 65536 }
+    networks:
+      net_acc: { ipv4_address: 198.18.1.10 }
+
+  r_wan:
+    image: tf-net
+    container_name: r_wan
+    cap_add: [NET_ADMIN]
+    cpuset: "${CPUSET_ROUTERS}"
+    sysctls:
+      net.ipv4.ip_forward: 1
+    volumes: [./config:/config:ro]
+    command: ["/config/init.sh", "198.18.3.0/24 via 198.18.2.3"]
+    networks:
+      net_acc:  { ipv4_address: 198.18.1.2 }
+      net_core: { ipv4_address: 198.18.2.2 }
+
+  r_bn:
+    image: tf-net
+    container_name: r_bn
+    cap_add: [NET_ADMIN]
+    cpuset: "${CPUSET_ROUTERS}"
+    sysctls:
+      net.ipv4.ip_forward: 1
+    volumes: [./config:/config:ro]
+    command: ["/config/init.sh", "198.18.1.0/24 via 198.18.2.2"]
+    networks:
+      net_core: { ipv4_address: 198.18.2.3 }
+      net_srv:  { ipv4_address: 198.18.3.2 }
+
+  api1:
+    image: tf-http
+    container_name: api1
+    cap_add: [NET_ADMIN]
+    cpuset: "${CPUSET_API}"
+    cpu_period: ${API_PERIOD}
+    cpu_quota: ${API_QUOTA}
+    environment:
+      MODO: "${MODO}"
+      HILOS: "1000"
+      SWITCH_S: "0.001"
+    sysctls:
+      net.ipv4.tcp_slow_start_after_idle: 0
+    ulimits: { nofile: 65536 }
+    volumes: [./config:/config:ro, ./app:/app:ro]
+    command: ["/config/arranque_api.sh", "198.18.0.0/15 via 198.18.3.2"]
+    networks:
+      net_srv: { ipv4_address: 198.18.3.10 }
+
+networks:
+  net_acc:
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected
+    ipam:
+      config:
+        - subnet: 198.18.1.0/24
+          gateway: 198.18.1.1
+  net_core:
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected
+    ipam:
+      config:
+        - subnet: 198.18.2.0/24
+          gateway: 198.18.2.1
+  net_srv:
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected
+    ipam:
+      config:
+        - subnet: 198.18.3.0/24
+          gateway: 198.18.3.1

@@ -1,0 +1,14 @@
+# Imagen tf-http: la de tf-net más Python, para el servicio (api1) y el generador (cli).
+# docker build -f Dockerfile.http -t tf-http .
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive PIP_BREAK_SYSTEM_PACKAGES=1 PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        iproute2 iputils-ping ethtool procps jq python3 python3-pip \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements-contenedor.txt /tmp/
+RUN pip3 install --no-cache-dir -r /tmp/requirements-contenedor.txt
+
+CMD ["sleep", "infinity"]
