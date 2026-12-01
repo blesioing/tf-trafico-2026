@@ -1,0 +1,155 @@
+# Parte 2 (colas HTTP). Misma topología que la parte 1; srv se reemplaza por api1.
+# Las CPU de cada contenedor salen de un .env por máquina:
+#   H1c y H2:  docker compose -f compose.http.yaml --env-file .env.jesiblesio up -d
+#   H5:        docker compose -f compose.http.yaml --env-file .env.jesiblesio --profile h5 up -d
+# El perfil h5 agrega el balanceador (lb) y los servidores api2, api3 y api4.
+
+x-nodo: &nodo
+  image: tf-http
+  cap_add: [NET_ADMIN]
+  volumes:
+    - ./config:/config:ro
+    - ./app:/app:ro
+
+services:
+  cli:                       # generador de carga
+    <<: *nodo
+    container_name: cli
+    cpuset: "${CPU_GEN}"
+    sysctls:
+      net.ipv4.tcp_slow_start_after_idle: 0
+    volumes:
+      - ./config:/config:ro
+      - ./app:/app:ro
+      - ./results:/results       # el generador escribe acá sus pedidos.csv
+    command: ["/config/nodo.sh", "198.18.0.0/15 via 198.18.1.2"]
+    networks:
+      net_acc: { ipv4_address: 198.18.1.10 }
+
+  r_wan:
+    <<: *nodo
+    container_name: r_wan
+    cpuset: "${CPU_ROUTERS}"
+    sysctls:
+      net.ipv4.ip_forward: 1
+    command: ["/config/nodo.sh", "198.18.3.0/24 via 198.18.2.3"]
+    networks:
+      net_acc:  { ipv4_address: 198.18.1.2 }
+      net_core: { ipv4_address: 198.18.2.2 }
+
+  r_bn:
+    <<: *nodo
+    container_name: r_bn
+    cpuset: "${CPU_ROUTERS}"
+    sysctls:
+      net.ipv4.ip_forward: 1
+    command: ["/config/nodo.sh", "198.18.1.0/24 via 198.18.2.2"]
+    networks:
+      net_core: { ipv4_address: 198.18.2.3 }
+      net_srv:  { ipv4_address: 198.18.3.2 }
+
+  api1:                      # servidor medido: un solo núcleo, período CFS de 10 ms
+    <<: *nodo
+    container_name: api1
+    cpuset: "${CPU_API1}"
+    cpu_period: ${CPU_PERIOD}
+    cpu_quota: ${CPU_PERIOD}          # cupo = 100 % de una CPU
+    environment:
+      MODO: ${MODO:-fifo}
+    sysctls:
+      net.ipv4.tcp_slow_start_after_idle: 0
+    command: ["/config/nodo.sh", "198.18.0.0/15 via 198.18.3.2", "--",
+              "uvicorn", "servicio:app", "--app-dir", "/app",
+              "--host", "0.0.0.0", "--port", "8000", "--no-access-log",
+              "--timeout-keep-alive", "600"]
+    networks:
+      net_srv: { ipv4_address: 198.18.3.11 }
+
+  api2:                      # servidor de H5
+    <<: *nodo
+    profiles: ["h5"]
+    container_name: api2
+    cpuset: "${CPU_API2}"
+    cpu_period: ${CPU_PERIOD}
+    cpu_quota: ${CPU_PERIOD}          # igual que api1
+    environment:
+      MODO: ${MODO:-fifo}
+    sysctls:
+      net.ipv4.tcp_slow_start_after_idle: 0
+    command: ["/config/nodo.sh", "198.18.0.0/15 via 198.18.3.2", "--",
+              "uvicorn", "servicio:app", "--app-dir", "/app",
+              "--host", "0.0.0.0", "--port", "8000", "--no-access-log",
+              "--timeout-keep-alive", "600"]
+    networks:
+      net_srv: { ipv4_address: 198.18.3.12 }
+
+  api3:                      # servidor de H5
+    <<: *nodo
+    profiles: ["h5"]
+    container_name: api3
+    cpuset: "${CPU_API3}"
+    cpu_period: ${CPU_PERIOD}
+    cpu_quota: ${CPU_PERIOD}          # igual que api1
+    environment:
+      MODO: ${MODO:-fifo}
+    sysctls:
+      net.ipv4.tcp_slow_start_after_idle: 0
+    command: ["/config/nodo.sh", "198.18.0.0/15 via 198.18.3.2", "--",
+              "uvicorn", "servicio:app", "--app-dir", "/app",
+              "--host", "0.0.0.0", "--port", "8000", "--no-access-log",
+              "--timeout-keep-alive", "600"]
+    networks:
+      net_srv: { ipv4_address: 198.18.3.13 }
+
+  api4:                      # servidor de H5
+    <<: *nodo
+    profiles: ["h5"]
+    container_name: api4
+    cpuset: "${CPU_API4}"
+    cpu_period: ${CPU_PERIOD}
+    cpu_quota: ${CPU_PERIOD}          # igual que api1
+    environment:
+      MODO: ${MODO:-fifo}
+    sysctls:
+      net.ipv4.tcp_slow_start_after_idle: 0
+    command: ["/config/nodo.sh", "198.18.0.0/15 via 198.18.3.2", "--",
+              "uvicorn", "servicio:app", "--app-dir", "/app",
+              "--host", "0.0.0.0", "--port", "8000", "--no-access-log",
+              "--timeout-keep-alive", "600"]
+    networks:
+      net_srv: { ipv4_address: 198.18.3.14 }
+
+  lb:                        # HAProxy: la configuración la escribe el runner en config/haproxy.cfg
+    <<: *nodo
+    profiles: ["h5"]
+    container_name: lb
+    cpuset: "${CPU_LB}"
+    ulimits:
+      nofile: 65536
+    command: ["/config/nodo.sh", "198.18.0.0/15 via 198.18.3.2", "--",
+              "haproxy", "-db", "-f", "/config/haproxy.cfg"]
+    networks:
+      net_srv: { ipv4_address: 198.18.3.20 }
+
+networks:
+  net_acc:
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected
+    ipam:
+      config:
+        - subnet: 198.18.1.0/24
+          gateway: 198.18.1.1
+  net_core:
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected
+    ipam:
+      config:
+        - subnet: 198.18.2.0/24
+          gateway: 198.18.2.1
+  net_srv:
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected
+    ipam:
+      config:
+        - subnet: 198.18.3.0/24
+          gateway: 198.18.3.1

@@ -1,0 +1,161 @@
+
+=== 23:19:26 0. Preparación ===
+Perfil de energía: performance
+Enchufada: sí
+Reconstruyo la imagen tf-http (ahora con HAProxy)...
+sha256:78b8823c9c89febb9d467ef62bdc494a7c20cbe93e0a229b1ca5cd51302eb202
+ Container api3 Creating 
+ Container api4 Creating 
+ Container api1 Recreate 
+ Container r_bn Recreate 
+ Container cli Recreate 
+ Container api2 Creating 
+ Container lb Creating 
+ Container r_wan Recreate 
+ Container api2 Created 
+ Container api4 Created 
+ Container api3 Created 
+ Container lb Created 
+ Container api1 Recreated 
+ Container cli Recreated 
+ Container r_bn Recreated 
+ Container r_wan Recreated 
+ Container api2 Starting 
+ Container api3 Starting 
+ Container r_wan Starting 
+ Container api1 Starting 
+ Container cli Starting 
+ Container r_bn Starting 
+ Container api4 Starting 
+ Container lb Starting 
+ Container api2 Started 
+ Container api3 Started 
+ Container r_wan Started 
+ Container cli Started 
+ Container api1 Started 
+ Container r_bn Started 
+ Container api4 Started 
+ Container lb Started 
+HAProxy version 2.8.30-0ubuntu0.24.04.2 2026/10/27 - https://haproxy.org/
+cli: Up 6 seconds
+r_bn: Up 5 seconds
+r_wan: Up 6 seconds
+api1: Up 5 seconds
+api3: Up 6 seconds
+api2: Up 6 seconds
+lb: Up 5 seconds
+api4: Up 5 seconds
+
+=== 23:20:18 1. Pruebas cortas de H5 ===
+H5: s0 = 0.294 ms, E[S] = 10.294 ms, 40 corridas
+[1/2] 23:20:18 h5_k4_central_rho0.9_r1 λ = 349.7/s
+    pedidos = 6974, errores = 0, E[T] cliente = 40.7 ms, ρ cgroup ≈ 0.89 0.88 0.88 0.88, atraso p99 = 0.424 ms, CPU ajenas = 1.1 %
+[2/2] 23:20:55 h5_k2_random2_rho0.9_r1 λ = 174.9/s
+    pedidos = 3553, errores = 0, E[T] cliente = 74.0 ms, ρ cgroup ≈ 0.85 0.90, atraso p99 = 0.635 ms, CPU ajenas = 0.6 %
+h5_k2_random2_rho0.9_r1
+  sin_errores: OK (0)
+  cantidad_pedidos: OK (3553)
+  rho_cgroup_aprox: OK ({'api1': 0.8458412802344303, 'api2': 0.896210678307575})
+  cpu_lb_s: OK (1.802065)
+  nr_throttled: OK ({'api1': 2, 'api2': 0})
+  atraso_envio_p99_ms: OK (0.6349610000000006)
+h5_k4_central_rho0.9_r1
+  sin_errores: OK (0)
+  cantidad_pedidos: OK (6974)
+  rho_cgroup_aprox: OK ({'api1': 0.887767561198411, 'api2': 0.8838946672700725, 'api3': 0.8848386714538187, 'api4': 0.8846737544856771})
+  cpu_lb_s: OK (3.204595)
+  nr_throttled: OK ({'api1': 1, 'api2': 4, 'api3': 1, 'api4': 3})
+  atraso_envio_p99_ms: OK (0.4235832899999989)
+
+=== 23:21:33 2. Serie completa de H5 (~100 min, fin estimado 01:06) ===
+  40 h5_k2_roundrobin_rho0.9_r2     λ =  174.9/s  semilla = 4014541495
+  posición media por k: {2: 20.9, 4: 20.1}
+  posición media por politica: {'random': 21.6, 'roundrobin': 18.1, 'leastconn': 21.2, 'random2': 23.6, 'central': 17.9}
+  posición media por rho: {0.6: 19.2, 0.9: 21.8}
+  duración estimada: 97 min
+H5: s0 = 0.294 ms, E[S] = 10.294 ms, 40 corridas
+[1/40] 23:21:33 h5_k4_roundrobin_rho0.6_r1 λ = 233.1/s
+    pedidos = 27765, errores = 0, E[T] cliente = 18.4 ms, ρ cgroup ≈ 0.61 0.61 0.60 0.61, atraso p99 = 0.607 ms, CPU ajenas = 0.6 %
+[2/40] 23:23:50 h5_k4_random_rho0.9_r1 λ = 349.7/s
+    pedidos = 41745, errores = 0, E[T] cliente = 43.9 ms, ρ cgroup ≈ 0.92 0.85 0.90 0.92, atraso p99 = 0.447 ms, CPU ajenas = 1.0 %
+[3/40] 23:26:08 h5_k4_leastconn_rho0.9_r1 λ = 349.7/s
+    pedidos = 42104, errores = 0, E[T] cliente = 41.2 ms, ρ cgroup ≈ 0.91 0.91 0.91 0.90, atraso p99 = 0.456 ms, CPU ajenas = 1.0 %
+[4/40] 23:28:26 h5_k4_central_rho0.6_r1 λ = 233.1/s
+    pedidos = 28309, errores = 0, E[T] cliente = 13.7 ms, ρ cgroup ≈ 0.62 0.63 0.63 0.62, atraso p99 = 0.663 ms, CPU ajenas = 0.8 %
+[5/40] 23:30:44 h5_k4_roundrobin_rho0.9_r2 λ = 349.7/s
+    pedidos = 42082, errores = 0, E[T] cliente = 75.2 ms, ρ cgroup ≈ 0.91 0.91 0.90 0.91, atraso p99 = 0.476 ms, CPU ajenas = 0.6 %
+[6/40] 23:33:02 h5_k4_central_rho0.9_r1 λ = 349.7/s
+    pedidos = 41976, errores = 0, E[T] cliente = 41.1 ms, ρ cgroup ≈ 0.91 0.91 0.91 0.91, atraso p99 = 0.506 ms, CPU ajenas = 0.5 %
+[7/40] 23:35:20 h5_k2_roundrobin_rho0.6_r1 λ = 116.6/s
+    pedidos = 13938, errores = 0, E[T] cliente = 20.3 ms, ρ cgroup ≈ 0.61 0.61, atraso p99 = 1.101 ms, CPU ajenas = 0.9 %
+[8/40] 23:37:38 h5_k4_roundrobin_rho0.6_r2 λ = 233.1/s
+    pedidos = 27932, errores = 0, E[T] cliente = 19.0 ms, ρ cgroup ≈ 0.61 0.62 0.62 0.62, atraso p99 = 0.579 ms, CPU ajenas = 0.8 %
+[9/40] 23:39:56 h5_k2_random2_rho0.6_r2 λ = 116.6/s
+    pedidos = 14121, errores = 0, E[T] cliente = 21.0 ms, ρ cgroup ≈ 0.57 0.66, atraso p99 = 1.072 ms, CPU ajenas = 0.6 %
+[10/40] 23:42:14 h5_k2_random_rho0.6_r2 λ = 116.6/s
+    pedidos = 14123, errores = 0, E[T] cliente = 21.1 ms, ρ cgroup ≈ 0.57 0.66, atraso p99 = 1.085 ms, CPU ajenas = 0.7 %
+[11/40] 23:44:31 h5_k2_central_rho0.6_r1 λ = 116.6/s
+    pedidos = 13842, errores = 0, E[T] cliente = 17.4 ms, ρ cgroup ≈ 0.61 0.61, atraso p99 = 1.113 ms, CPU ajenas = 0.8 %
+[12/40] 23:46:49 h5_k2_central_rho0.9_r1 λ = 174.9/s
+    pedidos = 21385, errores = 0, E[T] cliente = 121.8 ms, ρ cgroup ≈ 0.93 0.94, atraso p99 = 0.783 ms, CPU ajenas = 0.8 %
+[13/40] 23:49:07 h5_k2_central_rho0.6_r2 λ = 116.6/s
+    pedidos = 14052, errores = 0, E[T] cliente = 17.2 ms, ρ cgroup ≈ 0.61 0.61, atraso p99 = 1.099 ms, CPU ajenas = 0.6 %
+[14/40] 23:51:25 h5_k2_roundrobin_rho0.6_r2 λ = 116.6/s
+    pedidos = 14000, errores = 0, E[T] cliente = 21.5 ms, ρ cgroup ≈ 0.61 0.62, atraso p99 = 1.070 ms, CPU ajenas = 0.4 %
+[15/40] 23:53:43 h5_k4_random_rho0.9_r2 λ = 349.7/s
+    pedidos = 41926, errores = 0, E[T] cliente = 47.3 ms, ρ cgroup ≈ 0.93 0.85 0.91 0.92, atraso p99 = 0.461 ms, CPU ajenas = 0.9 %
+[16/40] 23:56:01 h5_k2_leastconn_rho0.9_r2 λ = 174.9/s
+    pedidos = 20815, errores = 0, E[T] cliente = 65.8 ms, ρ cgroup ≈ 0.90 0.89, atraso p99 = 0.833 ms, CPU ajenas = 0.7 %
+[17/40] 23:58:19 h5_k2_leastconn_rho0.6_r1 λ = 116.6/s
+    pedidos = 14061, errores = 0, E[T] cliente = 18.4 ms, ρ cgroup ≈ 0.62 0.62, atraso p99 = 1.095 ms, CPU ajenas = 0.5 %
+[18/40] 00:00:37 h5_k2_random2_rho0.6_r1 λ = 116.6/s
+    pedidos = 13933, errores = 0, E[T] cliente = 20.3 ms, ρ cgroup ≈ 0.57 0.64, atraso p99 = 1.075 ms, CPU ajenas = 0.6 %
+[19/40] 00:02:54 h5_k4_random2_rho0.9_r2 λ = 349.7/s
+    pedidos = 41949, errores = 0, E[T] cliente = 49.2 ms, ρ cgroup ≈ 0.93 0.86 0.91 0.93, atraso p99 = 0.470 ms, CPU ajenas = 0.8 %
+[20/40] 00:05:12 h5_k2_leastconn_rho0.9_r1 λ = 174.9/s
+    pedidos = 20775, errores = 0, E[T] cliente = 54.9 ms, ρ cgroup ≈ 0.89 0.89, atraso p99 = 0.890 ms, CPU ajenas = 1.1 %
+[21/40] 00:07:30 h5_k2_random2_rho0.9_r2 λ = 174.9/s
+    pedidos = 21177, errores = 0, E[T] cliente = 77.1 ms, ρ cgroup ≈ 0.89 0.93, atraso p99 = 0.849 ms, CPU ajenas = 0.6 %
+[22/40] 00:09:48 h5_k4_random_rho0.6_r2 λ = 233.1/s
+    pedidos = 28113, errores = 0, E[T] cliente = 18.8 ms, ρ cgroup ≈ 0.67 0.53 0.61 0.67, atraso p99 = 0.624 ms, CPU ajenas = 1.1 %
+[23/40] 00:12:05 h5_k4_leastconn_rho0.6_r2 λ = 233.1/s
+    pedidos = 28195, errores = 0, E[T] cliente = 14.7 ms, ρ cgroup ≈ 0.62 0.62 0.62 0.62, atraso p99 = 0.623 ms, CPU ajenas = 0.5 %
+[24/40] 00:14:23 h5_k4_random2_rho0.9_r1 λ = 349.7/s
+    pedidos = 42065, errores = 0, E[T] cliente = 48.3 ms, ρ cgroup ≈ 0.93 0.86 0.92 0.94, atraso p99 = 0.478 ms, CPU ajenas = 0.8 %
+[25/40] 00:16:41 h5_k4_random2_rho0.6_r2 λ = 233.1/s
+    pedidos = 28069, errores = 0, E[T] cliente = 18.5 ms, ρ cgroup ≈ 0.66 0.53 0.61 0.66, atraso p99 = 0.643 ms, CPU ajenas = 0.4 %
+[26/40] 00:18:59 h5_k2_leastconn_rho0.6_r2 λ = 116.6/s
+    pedidos = 13983, errores = 0, E[T] cliente = 18.4 ms, ρ cgroup ≈ 0.61 0.61, atraso p99 = 1.106 ms, CPU ajenas = 0.7 %
+[27/40] 00:21:16 h5_k2_random_rho0.9_r2 λ = 174.9/s
+    pedidos = 20934, errores = 0, E[T] cliente = 54.8 ms, ρ cgroup ≈ 0.88 0.91, atraso p99 = 0.775 ms, CPU ajenas = 0.6 %
+[28/40] 00:23:34 h5_k2_random_rho0.9_r1 λ = 174.9/s
+    pedidos = 20813, errores = 0, E[T] cliente = 59.1 ms, ρ cgroup ≈ 0.87 0.91, atraso p99 = 0.802 ms, CPU ajenas = 1.1 %
+[29/40] 00:25:52 h5_k2_central_rho0.9_r2 λ = 174.9/s
+    pedidos = 20825, errores = 0, E[T] cliente = 72.9 ms, ρ cgroup ≈ 0.89 0.90, atraso p99 = 0.767 ms, CPU ajenas = 0.6 %
+[30/40] 00:28:10 h5_k2_random_rho0.6_r1 λ = 116.6/s
+    pedidos = 13918, errores = 0, E[T] cliente = 21.4 ms, ρ cgroup ≈ 0.57 0.65, atraso p99 = 1.092 ms, CPU ajenas = 0.6 %
+[31/40] 00:30:27 h5_k4_central_rho0.9_r2 λ = 349.7/s
+    pedidos = 41903, errores = 0, E[T] cliente = 47.3 ms, ρ cgroup ≈ 0.92 0.92 0.92 0.92, atraso p99 = 0.444 ms, CPU ajenas = 0.8 %
+[32/40] 00:32:45 h5_k4_leastconn_rho0.6_r1 λ = 233.1/s
+    pedidos = 28136, errores = 0, E[T] cliente = 14.5 ms, ρ cgroup ≈ 0.62 0.62 0.61 0.62, atraso p99 = 0.627 ms, CPU ajenas = 0.8 %
+[33/40] 00:35:03 h5_k4_leastconn_rho0.9_r2 λ = 349.7/s
+    pedidos = 41786, errores = 0, E[T] cliente = 31.3 ms, ρ cgroup ≈ 0.90 0.90 0.89 0.89, atraso p99 = 0.434 ms, CPU ajenas = 0.6 %
+[34/40] 00:37:20 h5_k4_roundrobin_rho0.9_r1 λ = 349.7/s
+    pedidos = 42008, errores = 0, E[T] cliente = 69.4 ms, ρ cgroup ≈ 0.91 0.92 0.89 0.89, atraso p99 = 0.506 ms, CPU ajenas = 0.7 %
+[35/40] 00:39:38 h5_k2_random2_rho0.9_r1 λ = 174.9/s
+    pedidos = 21016, errores = 0, E[T] cliente = 54.2 ms, ρ cgroup ≈ 0.88 0.91, atraso p99 = 0.803 ms, CPU ajenas = 1.1 %
+[36/40] 00:41:56 h5_k2_roundrobin_rho0.9_r1 λ = 174.9/s
+    pedidos = 20801, errores = 0, E[T] cliente = 67.0 ms, ρ cgroup ≈ 0.89 0.89, atraso p99 = 0.811 ms, CPU ajenas = 0.5 %
+[37/40] 00:44:13 h5_k4_central_rho0.6_r2 λ = 233.1/s
+    pedidos = 28023, errores = 0, E[T] cliente = 13.5 ms, ρ cgroup ≈ 0.62 0.61 0.62 0.62, atraso p99 = 0.631 ms, CPU ajenas = 0.7 %
+[38/40] 00:46:31 h5_k4_random2_rho0.6_r1 λ = 233.1/s
+    pedidos = 28240, errores = 0, E[T] cliente = 18.4 ms, ρ cgroup ≈ 0.67 0.53 0.61 0.66, atraso p99 = 0.560 ms, CPU ajenas = 0.5 %
+[39/40] 00:48:49 h5_k4_random_rho0.6_r1 λ = 233.1/s
+    pedidos = 28003, errores = 0, E[T] cliente = 18.4 ms, ρ cgroup ≈ 0.66 0.53 0.60 0.66, atraso p99 = 0.567 ms, CPU ajenas = 0.7 %
+[40/40] 00:51:06 h5_k2_roundrobin_rho0.9_r2 λ = 174.9/s
+    pedidos = 20852, errores = 0, E[T] cliente = 79.9 ms, ρ cgroup ≈ 0.89 0.92, atraso p99 = 0.788 ms, CPU ajenas = 0.8 %
+
+=== 00:53:24 Resumen ===
+Corridas H5 con meta.json: 40 de 40; con problemas: 0
+Arrancaron con CPU ajenas ocupadas (> 5 %): ninguna
+Terminado. Log en results/correr_todo_h5_2026-11-28_2319.log

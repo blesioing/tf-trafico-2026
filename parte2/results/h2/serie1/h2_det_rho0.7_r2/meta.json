@@ -1,0 +1,272 @@
+{
+ "exp": "h2",
+ "serie": "serie1",
+ "nombre": "h2_det_rho0.7_r2",
+ "params": {
+  "nombre": "h2_det_rho0.7_r2",
+  "rho": 0.7,
+  "dist": "det",
+  "rep": 2,
+  "media_d_s": 0.01,
+  "s0_s": 0.00029391596376132455,
+  "E_S_s": 0.010293915963761325,
+  "lam": 68.00133228834179,
+  "semilla": 3471079466,
+  "duracion_s": 120,
+  "calentamiento_s": 10
+ },
+ "generador_args": [
+  "--modo",
+  "abierto",
+  "--lam",
+  "68.001332",
+  "--duracion",
+  "120",
+  "--calentamiento",
+  "10",
+  "--dist",
+  "det",
+  "--media",
+  "0.01",
+  "--semilla",
+  "3471079466",
+  "--r",
+  "100"
+ ],
+ "ok": true,
+ "servicio": {
+  "modo": "fifo",
+  "switchinterval": 0.005
+ },
+ "loadavg_antes": [
+  0.939453125,
+  1.08056640625,
+  1.03125
+ ],
+ "carga_alta": true,
+ "maquina": {
+  "host": "jesiblesio",
+  "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
+  "nucleos_fisicos": 8,
+  "hilos_por_nucleo": 2,
+  "driver": "amd-pstate-epp",
+  "governor": "performance",
+  "epp": "performance",
+  "boost": "1",
+  "perfil_energia": "performance",
+  "enchufada": true,
+  "kernel": "7.0.0-44-generic",
+  "memoria": "14145196 kB",
+  "docker": "Docker version 29.9.1, build dfc520d",
+  "contenedores": {
+   "cli": {
+    "cpuset": "4",
+    "cpu_period": 0,
+    "cpu_quota": 0
+   },
+   "r_wan": {
+    "cpuset": "2",
+    "cpu_period": 0,
+    "cpu_quota": 0
+   },
+   "r_bn": {
+    "cpuset": "2",
+    "cpu_period": 0,
+    "cpu_quota": 0
+   },
+   "api1": {
+    "cpuset": "8",
+    "cpu_period": 10000,
+    "cpu_quota": 10000
+   }
+  }
+ },
+ "frecuencias_antes_mhz": {
+  "cpu0": 2088,
+  "cpu1": 2073,
+  "cpu2": 3660,
+  "cpu3": 3060,
+  "cpu4": 2080,
+  "cpu5": 1914,
+  "cpu6": 4323,
+  "cpu7": 2734,
+  "cpu8": 4341,
+  "cpu9": 4342,
+  "cpu10": 4341,
+  "cpu11": 4309,
+  "cpu12": 4342,
+  "cpu13": 1817,
+  "cpu14": 4133,
+  "cpu15": 4338
+ },
+ "tc_antes": {
+  "r_wan": "qdisc noqueue 0: dev lo root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc noqueue 0: dev eth0 root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc noqueue 0: dev eth1 root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+  "r_bn": "qdisc noqueue 0: dev lo root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc noqueue 0: dev eth0 root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc noqueue 0: dev eth1 root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0"
+ },
+ "hora_inicio": "2026-11-28T18:43:12",
+ "cpu_stat_antes": {
+  "cli": {
+   "usage_usec": 180833823,
+   "user_usec": 109900410,
+   "system_usec": 70933412,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 0,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "r_wan": {
+   "usage_usec": 2187951,
+   "user_usec": 1476942,
+   "system_usec": 711009,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 0,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "r_bn": {
+   "usage_usec": 2194597,
+   "user_usec": 1463397,
+   "system_usec": 731199,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 0,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "api1": {
+   "usage_usec": 1777232533,
+   "user_usec": 1699042639,
+   "system_usec": 78189893,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 221089,
+   "nr_throttled": 342,
+   "throttled_usec": 56637,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  }
+ },
+ "cpu_stat_despues": {
+  "cli": {
+   "usage_usec": 190340609,
+   "user_usec": 115730188,
+   "system_usec": 74610420,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 0,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "r_wan": {
+   "usage_usec": 2187951,
+   "user_usec": 1476942,
+   "system_usec": 711009,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 0,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "r_bn": {
+   "usage_usec": 2194597,
+   "user_usec": 1463397,
+   "system_usec": 731199,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 0,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "api1": {
+   "usage_usec": 1871927540,
+   "user_usec": 1789556611,
+   "system_usec": 82370928,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 233037,
+   "nr_throttled": 380,
+   "throttled_usec": 61460,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  }
+ },
+ "frecuencias_despues_mhz": {
+  "cpu0": 4320,
+  "cpu1": 4342,
+  "cpu2": 4319,
+  "cpu3": 4341,
+  "cpu4": 4342,
+  "cpu5": 4341,
+  "cpu6": 4342,
+  "cpu7": 4342,
+  "cpu8": 2024,
+  "cpu9": 2804,
+  "cpu10": 1929,
+  "cpu11": 1929,
+  "cpu12": 3909,
+  "cpu13": 1921,
+  "cpu14": 3828,
+  "cpu15": 2581
+ },
+ "tc_despues": {
+  "r_wan": "qdisc noqueue 0: dev lo root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc noqueue 0: dev eth0 root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc noqueue 0: dev eth1 root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+  "r_bn": "qdisc noqueue 0: dev lo root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc noqueue 0: dev eth0 root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc noqueue 0: dev eth1 root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0"
+ },
+ "hora_fin": "2026-11-28T18:45:23",
+ "duracion_pared_s": 131.26454424858093,
+ "resumen_generador": {
+  "pedidos_medicion": 8324,
+  "ok": 8324,
+  "errores": 0,
+  "atraso_envio_ms": {
+   "mediana": 0.059257500000000005,
+   "p99": 1.2472327300000006,
+   "max": 5.935516
+  },
+  "T_ms": {
+   "media": 24.974648907496395,
+   "mediana": 20.285184,
+   "p99": 79.98671172000002
+  },
+  "t0_ns": 11413310057172,
+  "n_sorteados": 8975
+ },
+ "chequeos": {
+  "sin_errores": {
+   "ok": true,
+   "valor": 0
+  },
+  "cantidad_pedidos": {
+   "ok": true,
+   "valor": 8324,
+   "esperado": 8160.159874601014
+  },
+  "rho_cgroup_aprox": {
+   "ok": true,
+   "valor": 0.7214058262425554,
+   "nota": "CPU de api1 / duración de pared (incluye calentamiento y arranque)"
+  },
+  "nr_throttled": {
+   "ok": true,
+   "valor": 38
+  },
+  "atraso_envio_p99_ms": {
+   "ok": true,
+   "valor": 1.2472327300000006
+  }
+ }
+}

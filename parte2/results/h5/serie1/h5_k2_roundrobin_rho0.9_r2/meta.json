@@ -1,0 +1,422 @@
+{
+ "exp": "h5",
+ "serie": "serie1",
+ "nombre": "h5_k2_roundrobin_rho0.9_r2",
+ "params": {
+  "nombre": "h5_k2_roundrobin_rho0.9_r2",
+  "k": 2,
+  "politica": "roundrobin",
+  "rho": 0.9,
+  "rep": 2,
+  "dist": "exp",
+  "media_d_s": 0.01,
+  "s0_s": 0.00029391596376132455,
+  "E_S_s": 0.010293915963761325,
+  "lam": 174.86056874145032,
+  "semilla": 4014541495,
+  "duracion_s": 120,
+  "calentamiento_s": 10
+ },
+ "generador_args": [
+  "--modo",
+  "abierto",
+  "--url",
+  "http://198.18.3.20:8000/t",
+  "--lam",
+  "174.860569",
+  "--duracion",
+  "120",
+  "--calentamiento",
+  "10",
+  "--dist",
+  "exp",
+  "--media",
+  "0.01",
+  "--semilla",
+  "4014541495",
+  "--r",
+  "100",
+  "--conexiones",
+  "500"
+ ],
+ "ok": true,
+ "servicio": {
+  "api1": {
+   "modo": "fifo",
+   "switchinterval": 0.005
+  },
+  "api2": {
+   "modo": "fifo",
+   "switchinterval": 0.005
+  },
+  "haproxy": "HAProxy version 2.8.30-0ubuntu0.24.04.2 2026/10/27 - https://haproxy.org/"
+ },
+ "loadavg_antes": [
+  2.74267578125,
+  2.78857421875,
+  2.75830078125
+ ],
+ "ocupacion_cpus_ajenas": {
+  "media": 0.007900360387797558,
+  "por_cpu": {
+   "3": 0.015075376884422065,
+   "5": 0.010101010101010055,
+   "7": 0.010101010101010055,
+   "9": 0.005025125628140725,
+   "11": 0.0,
+   "13": 0.010000000000000009,
+   "15": 0.0050000000000000044
+  }
+ },
+ "carga_alta": false,
+ "maquina": {
+  "host": "jesiblesio",
+  "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
+  "nucleos_fisicos": 8,
+  "hilos_por_nucleo": 2,
+  "driver": "amd-pstate-epp",
+  "governor": "performance",
+  "epp": "performance",
+  "boost": "1",
+  "perfil_energia": "performance",
+  "enchufada": true,
+  "kernel": "7.0.0-44-generic",
+  "memoria": "14145196 kB",
+  "docker": "Docker version 29.9.1, build dfc520d",
+  "contenedores": {
+   "cli": {
+    "cpuset": "4",
+    "cpu_period": 0,
+    "cpu_quota": 0
+   },
+   "r_wan": {
+    "cpuset": "2",
+    "cpu_period": 0,
+    "cpu_quota": 0
+   },
+   "r_bn": {
+    "cpuset": "2",
+    "cpu_period": 0,
+    "cpu_quota": 0
+   },
+   "api1": {
+    "cpuset": "8",
+    "cpu_period": 10000,
+    "cpu_quota": 10000
+   },
+   "api2": {
+    "cpuset": "10",
+    "cpu_period": 10000,
+    "cpu_quota": 10000
+   },
+   "api3": {
+    "cpuset": "12",
+    "cpu_period": 10000,
+    "cpu_quota": 10000
+   },
+   "api4": {
+    "cpuset": "14",
+    "cpu_period": 10000,
+    "cpu_quota": 10000
+   },
+   "lb": {
+    "cpuset": "6",
+    "cpu_period": 0,
+    "cpu_quota": 0
+   }
+  }
+ },
+ "frecuencias_antes_mhz": {
+  "cpu0": 4321,
+  "cpu1": 3816,
+  "cpu2": 3033,
+  "cpu3": 1919,
+  "cpu4": 1913,
+  "cpu5": 2554,
+  "cpu6": 3757,
+  "cpu7": 2289,
+  "cpu8": 4315,
+  "cpu9": 4317,
+  "cpu10": 3081,
+  "cpu11": 3568,
+  "cpu12": 2558,
+  "cpu13": 2448,
+  "cpu14": 2840,
+  "cpu15": 2673
+ },
+ "tc_antes": {
+  "r_wan": "qdisc noqueue 0: dev lo root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc noqueue 0: dev eth0 root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc noqueue 0: dev eth1 root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+  "r_bn": "qdisc noqueue 0: dev lo root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc noqueue 0: dev eth0 root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc noqueue 0: dev eth1 root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0"
+ },
+ "hora_inicio": "2026-11-29T00:51:12",
+ "cpu_stat_antes": {
+  "cli": {
+   "usage_usec": 1030761926,
+   "user_usec": 627393598,
+   "system_usec": 403368328,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 0,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "r_wan": {
+   "usage_usec": 3847524,
+   "user_usec": 2623993,
+   "system_usec": 1223530,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 0,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "r_bn": {
+   "usage_usec": 3848698,
+   "user_usec": 2584827,
+   "system_usec": 1263871,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 0,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "api1": {
+   "usage_usec": 3935252050,
+   "user_usec": 3789530531,
+   "system_usec": 145721518,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 491342,
+   "nr_throttled": 220,
+   "throttled_usec": 5249,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "api2": {
+   "usage_usec": 3889346309,
+   "user_usec": 3745862981,
+   "system_usec": 143483327,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 489003,
+   "nr_throttled": 343,
+   "throttled_usec": 26483,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "api3": {
+   "usage_usec": 2031569735,
+   "user_usec": 1955222087,
+   "system_usec": 76347647,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 261859,
+   "nr_throttled": 260,
+   "throttled_usec": 27012,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "api4": {
+   "usage_usec": 2073281712,
+   "user_usec": 1996471529,
+   "system_usec": 76810182,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 263577,
+   "nr_throttled": 316,
+   "throttled_usec": 38446,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "lb": {
+   "usage_usec": 106437,
+   "user_usec": 69632,
+   "system_usec": 36805,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 0,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  }
+ },
+ "cpu_stat_despues": {
+  "cli": {
+   "usage_usec": 1052620253,
+   "user_usec": 640415806,
+   "system_usec": 412204447,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 0,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "r_wan": {
+   "usage_usec": 3847524,
+   "user_usec": 2623993,
+   "system_usec": 1223530,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 0,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "r_bn": {
+   "usage_usec": 3848698,
+   "user_usec": 2584827,
+   "system_usec": 1263871,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 0,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "api1": {
+   "usage_usec": 4052786556,
+   "user_usec": 3902931031,
+   "system_usec": 149855525,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 504227,
+   "nr_throttled": 224,
+   "throttled_usec": 5421,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "api2": {
+   "usage_usec": 4010213804,
+   "user_usec": 3862353088,
+   "system_usec": 147860716,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 501920,
+   "nr_throttled": 350,
+   "throttled_usec": 26887,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "api3": {
+   "usage_usec": 2031753217,
+   "user_usec": 1955367598,
+   "system_usec": 76385618,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 262203,
+   "nr_throttled": 260,
+   "throttled_usec": 27012,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "api4": {
+   "usage_usec": 2073467574,
+   "user_usec": 1996631388,
+   "system_usec": 76836186,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 263925,
+   "nr_throttled": 316,
+   "throttled_usec": 38446,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "lb": {
+   "usage_usec": 7702649,
+   "user_usec": 1598980,
+   "system_usec": 6103668,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 0,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  }
+ },
+ "frecuencias_despues_mhz": {
+  "cpu0": 4316,
+  "cpu1": 4303,
+  "cpu2": 4270,
+  "cpu3": 4317,
+  "cpu4": 4301,
+  "cpu5": 4069,
+  "cpu6": 4314,
+  "cpu7": 4314,
+  "cpu8": 4162,
+  "cpu9": 4294,
+  "cpu10": 4313,
+  "cpu11": 4306,
+  "cpu12": 4057,
+  "cpu13": 3733,
+  "cpu14": 1917,
+  "cpu15": 1912
+ },
+ "tc_despues": {
+  "r_wan": "qdisc noqueue 0: dev lo root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc noqueue 0: dev eth0 root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc noqueue 0: dev eth1 root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0",
+  "r_bn": "qdisc noqueue 0: dev lo root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc noqueue 0: dev eth0 root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc noqueue 0: dev eth1 root refcnt 2 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0"
+ },
+ "hora_fin": "2026-11-29T00:53:24",
+ "duracion_pared_s": 131.58113861083984,
+ "resumen_generador": {
+  "pedidos_medicion": 20852,
+  "ok": 20852,
+  "errores": 0,
+  "atraso_envio_ms": {
+   "mediana": 0.0545985,
+   "p99": 0.7875945800000089,
+   "max": 23.406453
+  },
+  "T_ms": {
+   "media": 79.90378224645117,
+   "mediana": 59.281495500000005,
+   "p99": 306.4272617900004
+  },
+  "t0_ns": 28565952890661,
+  "n_sorteados": 22600
+ },
+ "chequeos": {
+  "sin_errores": {
+   "ok": true,
+   "valor": 0
+  },
+  "cantidad_pedidos": {
+   "ok": true,
+   "valor": 20852,
+   "esperado": 20983.26824897404
+  },
+  "rho_cgroup_aprox": {
+   "ok": true,
+   "valor": {
+    "api1": 0.8932473699563908,
+    "api2": 0.9185776645197898
+   }
+  },
+  "cpu_lb_s": {
+   "ok": true,
+   "valor": 7.596212
+  },
+  "nr_throttled": {
+   "ok": true,
+   "valor": {
+    "api1": 4,
+    "api2": 7
+   }
+  },
+  "atraso_envio_p99_ms": {
+   "ok": true,
+   "valor": 0.7875945800000089
+  }
+ }
+}

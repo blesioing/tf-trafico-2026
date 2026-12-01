@@ -1,0 +1,88 @@
+
+=== 18:00:08 0. Preparación ===
+Freno contenedores ajenos a la parte 2 (se vuelven a prender con docker start): rx netem tbf-2 tbf-1 tx
+Perfil de energía: performance
+Enchufada: sí
+ Container api1 Running 
+ Container cli Running 
+ Container r_wan Running 
+ Container r_bn Running 
+api1: {"modo":"fifo","switchinterval":0.005}
+Espero que la carga baje de 0,3 (máximo 5 min)...
+loadavg: 0.29 0.68 0.64 1/1397 22102
+
+=== 18:02:14 1. H1 corta ===
+H1 corta en results/h1c/2026-11-28/ (lazo cerrado, modo FIFO)
+  h1c_d0ms_r1: CPU del cgroup por pedido = 0.294 ms (s0 ≈ 0.294 ms), T medio cliente = 0.438 ms, mediana = 0.432 ms, carga alta: False
+  h1c_d0ms_r2: CPU del cgroup por pedido = 0.294 ms (s0 ≈ 0.294 ms), T medio cliente = 0.436 ms, mediana = 0.429 ms, carga alta: False
+  h1c_d0ms_r3: CPU del cgroup por pedido = 0.294 ms (s0 ≈ 0.294 ms), T medio cliente = 0.437 ms, mediana = 0.430 ms, carga alta: False
+  h1c_d10ms_r1: CPU del cgroup por pedido = 10.431 ms (s0 ≈ 0.431 ms), T medio cliente = 10.948 ms, mediana = 10.933 ms, carga alta: True
+s0 y c0 definitivos los calcula el análisis; para lanzar H2 alcanza con el s0 de arriba.
+
+=== 18:02:59 2. Prueba corta de H2 ===
+H2: s0 = 0.294 ms, E[S] = 10.294 ms, 24 corridas
+[1/1] 18:02:59 h2_exp_rho0.7_r1 λ = 68.00/s
+    pedidos = 1371, errores = 0, E[T] cliente = 31.2 ms, ρ cgroup ≈ 0.701, atraso p99 = 1.215 ms, carga alta: True
+  sin_errores: OK (0)
+  cantidad_pedidos: OK (1371)
+  rho_cgroup_aprox: OK (0.7007568153815007)
+  nr_throttled: OK (5)
+  atraso_envio_p99_ms: OK (1.2148930999999998)
+
+=== 18:03:31 3. Serie completa de H2 (~55 min, fin estimado 19:03) ===
+  posición media por distribución: {'det': 12.0, 'exp': 13.6, 'h2': 11.9}
+  duración estimada: 55 min
+H2: s0 = 0.294 ms, E[S] = 10.294 ms, 24 corridas
+[1/24] 18:03:31 h2_h2_rho0.5_r1 λ = 48.57/s
+    pedidos = 5919, errores = 0, E[T] cliente = 42.0 ms, ρ cgroup ≈ 0.523, atraso p99 = 1.221 ms, carga alta: True
+[2/24] 18:05:43 h2_h2_rho0.7_r2 λ = 68.00/s
+    pedidos = 8205, errores = 0, E[T] cliente = 90.3 ms, ρ cgroup ≈ 0.723, atraso p99 = 1.183 ms, carga alta: True
+[3/24] 18:07:55 h2_det_rho0.7_r1 λ = 68.00/s
+    pedidos = 8128, errores = 0, E[T] cliente = 23.7 ms, ρ cgroup ≈ 0.710, atraso p99 = 1.234 ms, carga alta: True
+[4/24] 18:10:08 h2_h2_rho0.5_r2 λ = 48.57/s
+    pedidos = 5837, errores = 0, E[T] cliente = 33.9 ms, ρ cgroup ≈ 0.510, atraso p99 = 1.252 ms, carga alta: True
+[5/24] 18:12:20 h2_h2_rho0.9_r1 λ = 87.43/s
+    pedidos = 10447, errores = 0, E[T] cliente = 277.7 ms, ρ cgroup ≈ 0.923, atraso p99 = 1.134 ms, carga alta: True
+[6/24] 18:14:32 h2_exp_rho0.9_r1 λ = 87.43/s
+    pedidos = 10392, errores = 0, E[T] cliente = 111.0 ms, ρ cgroup ≈ 0.899, atraso p99 = 1.098 ms, carga alta: True
+[7/24] 18:16:45 h2_exp_rho0.5_r1 λ = 48.57/s
+    pedidos = 5699, errores = 0, E[T] cliente = 20.6 ms, ρ cgroup ≈ 0.497, atraso p99 = 1.238 ms, carga alta: True
+[8/24] 18:18:57 h2_exp_rho0.7_r1 λ = 68.00/s
+    pedidos = 8166, errores = 0, E[T] cliente = 33.2 ms, ρ cgroup ≈ 0.706, atraso p99 = 1.190 ms, carga alta: True
+[9/24] 18:21:09 h2_det_rho0.5_r2 λ = 48.57/s
+    pedidos = 5830, errores = 0, E[T] cliente = 16.7 ms, ρ cgroup ≈ 0.513, atraso p99 = 1.265 ms, carga alta: True
+[10/24] 18:23:21 h2_det_rho0.5_r1 λ = 48.57/s
+    pedidos = 5931, errores = 0, E[T] cliente = 17.1 ms, ρ cgroup ≈ 0.519, atraso p99 = 1.297 ms, carga alta: True
+[11/24] 18:25:33 h2_det_rho0.9_r2 λ = 87.43/s
+    pedidos = 10535, errores = 0, E[T] cliente = 67.2 ms, ρ cgroup ≈ 0.909, atraso p99 = 1.123 ms, carga alta: True
+[12/24] 18:27:46 h2_det_rho0.9_r1 λ = 87.43/s
+    pedidos = 10496, errores = 0, E[T] cliente = 70.5 ms, ρ cgroup ≈ 0.906, atraso p99 = 1.163 ms, carga alta: True
+[13/24] 18:29:58 h2_exp_rho0.7_r2 λ = 68.00/s
+    pedidos = 8330, errores = 0, E[T] cliente = 35.4 ms, ρ cgroup ≈ 0.720, atraso p99 = 1.197 ms, carga alta: True
+[14/24] 18:32:10 h2_exp_rho0.8_r1 λ = 77.72/s
+    pedidos = 9272, errores = 0, E[T] cliente = 56.9 ms, ρ cgroup ≈ 0.807, atraso p99 = 1.167 ms, carga alta: True
+[15/24] 18:34:22 h2_det_rho0.8_r1 λ = 77.72/s
+    pedidos = 9257, errores = 0, E[T] cliente = 31.0 ms, ρ cgroup ≈ 0.804, atraso p99 = 1.195 ms, carga alta: True
+[16/24] 18:36:34 h2_exp_rho0.8_r2 λ = 77.72/s
+    pedidos = 9403, errores = 0, E[T] cliente = 49.8 ms, ρ cgroup ≈ 0.804, atraso p99 = 1.151 ms, carga alta: True
+[17/24] 18:38:46 h2_det_rho0.8_r2 λ = 77.72/s
+    pedidos = 9328, errores = 0, E[T] cliente = 31.8 ms, ρ cgroup ≈ 0.808, atraso p99 = 1.201 ms, carga alta: True
+[18/24] 18:40:59 h2_h2_rho0.8_r2 λ = 77.72/s
+    pedidos = 9246, errores = 0, E[T] cliente = 129.8 ms, ρ cgroup ≈ 0.802, atraso p99 = 1.177 ms, carga alta: True
+[19/24] 18:43:11 h2_det_rho0.7_r2 λ = 68.00/s
+    pedidos = 8324, errores = 0, E[T] cliente = 25.0 ms, ρ cgroup ≈ 0.721, atraso p99 = 1.247 ms, carga alta: True
+[20/24] 18:45:23 h2_h2_rho0.9_r2 λ = 87.43/s
+    pedidos = 10505, errores = 0, E[T] cliente = 251.9 ms, ρ cgroup ≈ 0.903, atraso p99 = 1.126 ms, carga alta: True
+[21/24] 18:47:35 h2_exp_rho0.9_r2 λ = 87.43/s
+    pedidos = 10359, errores = 0, E[T] cliente = 94.7 ms, ρ cgroup ≈ 0.897, atraso p99 = 1.116 ms, carga alta: True
+[22/24] 18:49:48 h2_h2_rho0.8_r1 λ = 77.72/s
+    pedidos = 9524, errores = 0, E[T] cliente = 107.2 ms, ρ cgroup ≈ 0.838, atraso p99 = 1.148 ms, carga alta: True
+[23/24] 18:52:00 h2_h2_rho0.7_r1 λ = 68.00/s
+    pedidos = 8119, errores = 0, E[T] cliente = 82.6 ms, ρ cgroup ≈ 0.720, atraso p99 = 1.187 ms, carga alta: True
+[24/24] 18:54:12 h2_exp_rho0.5_r2 λ = 48.57/s
+    pedidos = 5812, errores = 0, E[T] cliente = 22.2 ms, ρ cgroup ≈ 0.514, atraso p99 = 1.260 ms, carga alta: True
+
+=== 18:56:24 Resumen ===
+Corridas H2 con meta.json: 24 de 24; con problemas: 0
+Arrancaron con carga alta: ['h2_det_rho0.5_r1', 'h2_det_rho0.5_r2', 'h2_det_rho0.7_r1', 'h2_det_rho0.7_r2', 'h2_det_rho0.8_r1', 'h2_det_rho0.8_r2', 'h2_det_rho0.9_r1', 'h2_det_rho0.9_r2', 'h2_exp_rho0.5_r1', 'h2_exp_rho0.5_r2', 'h2_exp_rho0.7_r1', 'h2_exp_rho0.7_r2', 'h2_exp_rho0.8_r1', 'h2_exp_rho0.8_r2', 'h2_exp_rho0.9_r1', 'h2_exp_rho0.9_r2', 'h2_h2_rho0.5_r1', 'h2_h2_rho0.5_r2', 'h2_h2_rho0.7_r1', 'h2_h2_rho0.7_r2', 'h2_h2_rho0.8_r1', 'h2_h2_rho0.8_r2', 'h2_h2_rho0.9_r1', 'h2_h2_rho0.9_r2']
+Terminado. Log en results/correr_todo_2026-11-28_1800.log
