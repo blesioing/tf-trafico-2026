@@ -1,0 +1,32 @@
+{
+  "serie_param": {
+    "alg": "reno",
+    "n": 1,
+    "b": 1
+  },
+  "rep": 2,
+  "limit_B": 250000,
+  "burst_B": 3028,
+  "C_mbit": 100,
+  "rtt0_ms": 20.0,
+  "duracion_s": 60,
+  "omit_s": 3,
+  "inicio": "2026-11-24T16:22:01",
+  "maquina": {
+    "kernel": "7.0.0-43-generic",
+    "docker": "Docker version 29.9.1, build dfc520d",
+    "governor": "performance",
+    "epp": "performance",
+    "boost": "1",
+    "algoritmos_srv": "reno cubic"
+  },
+  "error": null,
+  "cpu_usec": {
+    "cli": 11780896,
+    "r_wan": 0,
+    "r_bn": 6894939,
+    "srv": 313946
+  },
+  "fin": "2026-11-24T16:23:08",
+  "goodput_mbit": 95.543
+}

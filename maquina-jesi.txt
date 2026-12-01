@@ -1,0 +1,36 @@
+== Sistema
+Description:	Ubuntu 24.04.5 LTS
+7.0.0-42-generic
+== CPU
+CPU(s):                                   16
+CPU(s) factor de escala MHz:              40%
+CPU MHz máx.:                             4373.8579
+CPU MHz mín.:                             411.6580
+CPU(s) del nodo NUMA 0:                   0-15
+== RAM
+               total       usado       libre  compartido   búf/caché  disponible
+Mem:            13Gi       3.8Gi       5.0Gi        87Mi       4.8Gi       9.6Gi
+== Docker
+Docker version 29.9.1, build dfc520d
+== TCP (host)
+net.ipv4.tcp_rmem = 4096	131072	33554432
+net.ipv4.tcp_wmem = 4096	16384	4194304
+net.core.rmem_max = 4194304
+net.core.wmem_max = 4194304
+net.ipv4.tcp_available_congestion_control = reno cubic
+== TCP (srv)
+net.ipv4.tcp_rmem = 4096	131072	33554432
+net.ipv4.tcp_wmem = 4096	16384	4194304
+net.ipv4.tcp_congestion_control = cubic
+Model name:                              AMD Ryzen 7 5700U with Radeon Graphics
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+== Frecuencia de CPU
+driver: amd-pstate-epp
+modo pstate: active
+governor:      16 performance
+EPP: performance
+boost: 1
+perfil: performance
+frecuencias actuales (MHz):
+1776.578 2028.166 4341.980 1776.701 1776.291 1770.104 2080.885 2523.302 1776.696 1114.905 4341.973 4342.473 4337.934 4341.682 3680.570 4342.308 

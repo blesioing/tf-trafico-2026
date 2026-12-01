@@ -1,0 +1,40 @@
+=== serie pacing ===
+pacing: fq instalado en srv eth0 -> qdisc fq 8004: root refcnt 17 limit 10000p flow_limit 100p buckets 1024 orphan_mask 1023 quantum 3028b initial_quantum 15140b low_rate_threshold 550Kbit refill_delay 40ms timer_slack 10us horizon 10s horizon_drop
+[ 1/36] reno_b0.1_r1           limit =  25000 B ... 75.71 Mbit/s
+[ 2/36] cubic_b0.1_r1          limit =  25000 B ... 85.56 Mbit/s
+[ 3/36] reno_b0.25_r1          limit =  62500 B ... 84.52 Mbit/s
+[ 4/36] cubic_b0.5_r1          limit = 125000 B ... 95.63 Mbit/s
+[ 5/36] cubic_b0.5_r2          limit = 125000 B ... 95.63 Mbit/s
+[ 6/36] cubic_b2_r3            limit = 500000 B ... 95.63 Mbit/s
+[ 7/36] reno_b1_r3             limit = 250000 B ... 95.42 Mbit/s
+[ 8/36] reno_b1_r1             limit = 250000 B ... 95.53 Mbit/s
+[ 9/36] cubic_b0.25_r2         limit =  62500 B ... 92.90 Mbit/s
+[10/36] reno_b2_r1             limit = 500000 B ... 95.63 Mbit/s
+[11/36] cubic_b0.1_r2          limit =  25000 B ... 85.14 Mbit/s
+[12/36] cubic_b1_r1            limit = 250000 B ... 95.63 Mbit/s
+[13/36] cubic_b1_r3            limit = 250000 B ... 95.63 Mbit/s
+[14/36] cubic_b2_r2            limit = 500000 B ... 95.63 Mbit/s
+[15/36] cubic_b0.25_r3         limit =  62500 B ... 93.01 Mbit/s
+[16/36] reno_b0.5_r3           limit = 125000 B ... 90.49 Mbit/s
+[17/36] reno_b0.5_r1           limit = 125000 B ... 90.49 Mbit/s
+[18/36] reno_b0.1_r3           limit =  25000 B ... 75.60 Mbit/s
+[19/36] reno_b0.25_r2          limit =  62500 B ... 82.42 Mbit/s
+[20/36] reno_b0.25_r3          limit =  62500 B ... 82.42 Mbit/s
+[21/36] cubic_b0.25_r1         limit =  62500 B ... 93.11 Mbit/s
+[22/36] cubic_b2_r1            limit = 500000 B ... 95.63 Mbit/s
+[23/36] reno_b0.1_r2           limit =  25000 B ... 75.71 Mbit/s
+[24/36] reno_b1_r2             limit = 250000 B ... 95.42 Mbit/s
+[25/36] cubic_b0.5_r3          limit = 125000 B ... 95.63 Mbit/s
+[26/36] cubic_b0.05_r2         limit =  12500 B ... 68.37 Mbit/s
+[27/36] reno_b2_r2             limit = 500000 B ... 95.63 Mbit/s
+[28/36] reno_b0.05_r2          limit =  12500 B ... 63.33 Mbit/s
+[29/36] reno_b0.05_r3          limit =  12500 B ... 63.96 Mbit/s
+[30/36] cubic_b0.1_r3          limit =  25000 B ... 85.56 Mbit/s
+[31/36] cubic_b1_r2            limit = 250000 B ... 95.63 Mbit/s
+[32/36] reno_b0.05_r1          limit =  12500 B ... 63.12 Mbit/s
+[33/36] cubic_b0.05_r3         limit =  12500 B ... 68.05 Mbit/s
+[34/36] reno_b0.5_r2           limit = 125000 B ... 90.39 Mbit/s
+[35/36] cubic_b0.05_r1         limit =  12500 B ... 65.54 Mbit/s
+[36/36] reno_b2_r3             limit = 500000 B ... 95.63 Mbit/s
+pacing: fq quitado de srv
+terminado en 11.4 min
